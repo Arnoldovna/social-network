@@ -37,7 +37,7 @@ x-api-env: &api-env
 
 services:
   postgres:
-    image: postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env (pnpm setup:env)}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (pnpm setup:env)}
@@ -53,7 +53,7 @@ services:
 
   # Sessions and rate-limit counters carry TTLs and are evicted first; presence keys have none (ADR-0017).
   redis:
-    image: redis:8-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     command:
       - redis-server
       - --save
@@ -74,7 +74,7 @@ services:
   # MinIO stopped publishing community images in Oct 2025; Chainguard ships a free, maintained build. Only `latest`
   # is free, so the digest is the version.
   minio:
-    image: cgr.dev/chainguard/minio:latest@sha256:59953701f8f8d0de81aab456f0b0b6c0a1804119415559bf7ede79d944108879
+    image: cgr.dev/chainguard/minio:latest@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
     command: ['server', '/data', '--console-address', ':9001']
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env (pnpm setup:env)}
@@ -93,7 +93,7 @@ services:
   # `up --wait` only accepts an exited one-shot that another started service depends on (seed and api, profile app),
   # so the infra-only path runs it with `docker compose run --rm minio-init` (pnpm infra:up).
   minio-init:
-    image: cgr.dev/chainguard/minio-client:latest@sha256:5eee28fde834bf5da476a6e0cfaf98dfe9625761bab9cd297ebb7125a261ba35
+    image: cgr.dev/chainguard/minio-client:latest@sha256:955cfc89a3fb595fa4424fbcbc667a3852a49d445c4ce7c67c0bd4a6ac60530e
     command: ['mb', '--ignore-existing', 'local/${S3_BUCKET}']
     environment:
       MC_HOST_local: http://${S3_ACCESS_KEY_ID}:${S3_SECRET_ACCESS_KEY}@minio:9000
