@@ -37,7 +37,7 @@ x-api-env: &api-env
 
 services:
   postgres:
-    image: postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env (pnpm setup:env)}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (pnpm setup:env)}
@@ -74,7 +74,7 @@ services:
   # MinIO stopped publishing community images in Oct 2025; Chainguard ships a free, maintained build. Only `latest`
   # is free, so the digest is the version.
   minio:
-    image: cgr.dev/chainguard/minio:latest@sha256:59953701f8f8d0de81aab456f0b0b6c0a1804119415559bf7ede79d944108879
+    image: cgr.dev/chainguard/minio:latest@sha256:3afa53f93cbc0f3301d3d0fb455a66462b0195f0010d587c2f589dcec0a6627e
     command: ['server', '/data', '--console-address', ':9001']
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env (pnpm setup:env)}
@@ -93,7 +93,7 @@ services:
   # `up --wait` only accepts an exited one-shot that another started service depends on (seed and api, profile app),
   # so the infra-only path runs it with `docker compose run --rm minio-init` (pnpm infra:up).
   minio-init:
-    image: cgr.dev/chainguard/minio-client:latest@sha256:5eee28fde834bf5da476a6e0cfaf98dfe9625761bab9cd297ebb7125a261ba35
+    image: cgr.dev/chainguard/minio-client:latest@sha256:56fc06cf128a1398407497cadae256989dd244e2d15865cf81fc3c7aa06e3356
     command: ['mb', '--ignore-existing', 'local/${S3_BUCKET}']
     environment:
       MC_HOST_local: http://${S3_ACCESS_KEY_ID}:${S3_SECRET_ACCESS_KEY}@minio:9000
