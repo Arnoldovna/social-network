@@ -19,7 +19,7 @@
     "@app/shared": "workspace:*",
     "@aws-sdk/client-s3": "3.1169.0",
     "argon2": "0.45.2",
-    "connect-redis": "10.0.0",
+    "connect-redis": "11.0.0",
     "cookie-parser": "1.4.7",
     "cors": "2.8.6",
     "csrf-csrf": "4.1.0",
