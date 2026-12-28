@@ -2,7 +2,7 @@
 # Build context is the repository root:  docker build -f apps/api/Dockerfile .
 # Base images are pinned by digest (conventions §9); Dependabot (docker ecosystem) proposes updates.
 
-FROM node:26-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS base
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 # Node 25+ no longer bundles corepack. Install exactly the version in package.json#packageManager.
@@ -36,7 +36,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
  && test -z "$(find /out/dist -name '*.test.*' -o -name '__tests__' | head -n 1)"
 
 # Distroless: no shell, no package manager, runs as uid 65532.
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531 AS runtime
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=nonroot:nonroot /out ./
